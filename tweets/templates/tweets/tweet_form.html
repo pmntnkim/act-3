@@ -1,0 +1,40 @@
+{% extends 'tweets/base.html' %}
+
+{% block content %}
+    <h1 style="font-size: 24px; margin-bottom: 20px; color: #333;">Compose a New Tweet</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding: 15px; margin-bottom: 20px; border-radius: 5px; {% if message.tags == 'success' %}background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;{% else %}background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div style="margin-bottom: 15px;">
+            <label for="{{ form.content.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: bold;">Tweet Content:</label>
+            {{ form.content }}
+            {% if form.content.errors %}
+                <ul style="color: red; list-style-type: none; padding: 0; margin-top: 5px;">
+                    {% for error in form.content.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        <div style="margin-bottom: 20px;">
+            <label for="{{ form.image.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: bold;">Image (optional):</label>
+            {{ form.image }}
+            {% if form.image.errors %}
+                <ul style="color: red; list-style-type: none; padding: 0; margin-top: 5px;">
+                    {% for error in form.image.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        <button type="submit" style="width: 100%; padding: 12px; background-color: #1da1f2; color: white; border: none; border-radius: 25px; font-size: 16px; cursor: pointer;">Post</button>
+    </form>
+{% endblock %}

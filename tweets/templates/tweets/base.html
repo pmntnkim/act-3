@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Post a Tweet{% endblock %}</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f0f2f5;">
+    <header style="background-color: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd;">
+        <nav style="max-width: 600px; margin: auto;">
+            <a href="{% url 'tweet_post' %}" style="text-decoration: none; color: #1da1f2; font-weight: bold;">Post a Tweet</a>
+        </nav>
+    </header>
+
+    <main style="max-width: 600px; margin: 20px auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1);">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <div style="max-width: 600px; margin: auto; text-align: center; color: #888; padding: 10px 0;">
+        <p>&copy; 2025 act3</p>
+    </div>
+</body>
+</html>
